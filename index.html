@@ -1,0 +1,226 @@
+<!-- <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Ansh — Personal AI (Jarvis)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="holo-canvas"></canvas>
+
+  <video id="video" autoplay muted playsinline></video>
+
+  <div id="debug" aria-hidden="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html> -->
+
+<!-- ar.js image working -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AR Test</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.min.js"></script>
+    <style>
+      body, html { margin: 0; overflow: hidden; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <a-scene embedded arjs="sourceType: webcam;">
+
+      <a-marker preset="hiro">
+         <!-- <a-entity obj-model="obj: url('/Users/divyanshgupta/Downloads/dji_fvp_-_sdc_performance_edition.obj'); mtl: url('/Users/divyanshgupta/Downloads/dji_fvp_-_sdc_performance_edition.obj')"
+         scale="0.5 0.5 0.5"
+      rotation="0 0 0"
+      position="0 0 0"> </a-entity> -->
+          <a-box position="0 0.5 0" material="color: cyan; opacity: 0.7;"></a-box>
+
+      </a-marker>
+
+      <a-marker preset="kanji">
+        <a-sphere position="0 0.5 0" material="color: magenta;"></a-sphere>
+      </a-marker>
+
+      <!-- Barcode Markers -->
+      <a-marker type="barcode" value="5">
+        <a-cylinder position="0 0.5 0" material="color: yellow;"></a-cylinder>
+      </a-marker>
+
+      <a-marker type="barcode" value="10">
+        <a-cone position="0 0.5 0" material="color: orange;"></a-cone>
+        </a-marker>
+
+      <!-- Custom Markers 1–17 -->
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM1.patt">
+        <a-torus position="0 0.5 0" material="color: red;"></a-torus>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM2.patt">
+        <a-tetrahedron position="0 0.5 0" material="color: green;"></a-tetrahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM3.patt">
+        <a-dodecahedron position="0 0.5 0" material="color: blue;"></a-dodecahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM4.patt">
+        <a-octahedron position="0 0.5 0" material="color: purple;"></a-octahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM5.patt">
+        <a-icosahedron position="0 0.5 0" material="color: pink;"></a-icosahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM6.patt">
+        <a-torus-knot position="0 0.5 0" material="color: lime;"></a-torus-knot>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM7.patt">
+        <a-box position="0 0.5 0" material="color: gold;"></a-box>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM8.patt">
+        <a-sphere position="0 0.5 0" material="color: silver;"></a-sphere>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM9.patt">
+        <a-cylinder position="0 0.5 0" material="color: coral;"></a-cylinder>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM10.patt">
+        <a-cone position="0 0.5 0" material="color: teal;"></a-cone>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM11.patt">
+        <a-torus position="0 0.5 0" material="color: navy;"></a-torus>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM12.patt">
+        <a-tetrahedron position="0 0.5 0" material="color: maroon;"></a-tetrahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM13.patt">
+        <a-dodecahedron position="0 0.5 0" material="color: olive;"></a-dodecahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM14.patt">
+        <a-octahedron position="0 0.5 0" material="color: violet;"></a-octahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM15.patt">
+        <a-icosahedron position="0 0.5 0" material="color: fuchsia;"></a-icosahedron>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM16.patt">
+        <a-torus-knot position="0 0.5 0" material="color: cyan;"></a-torus-knot>
+      </a-marker>
+      <a-marker type="pattern" url="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/CUSTOM17.patt">
+        <a-box position="0 0.5 0" material="color: orange;"></a-box>
+      </a-marker>
+
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>
+
+<!-- webar testing -->
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>WebXR Markerless AR</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/webxr/ARButton.js" type="module"></script>
+    <style>
+      body { margin: 0; overflow: hidden; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.module.js";
+      import { ARButton } from "https://cdn.jsdelivr.net/npm/three@0.152.2/examples/jsm/webxr/ARButton.js";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.01, 20);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.xr.enabled = true;
+      document.body.appendChild(renderer.domElement);
+
+      // ✅ Add AR button
+      document.body.appendChild(ARButton.createButton(renderer, { requiredFeatures: ["hit-test"] }));
+
+      // ✅ Light
+      const light = new THREE.HemisphereLight(0xffffff, 0xbbbbff, 1);
+      scene.add(light);
+
+      // ✅ Cube
+      const geometry = new THREE.BoxGeometry(0.2, 0.2, 0.2);
+      const material = new THREE.MeshStandardMaterial({ color: "cyan", opacity: 0.8, transparent: true });
+      const cube = new THREE.Mesh(geometry, material);
+      cube.visible = false;
+      scene.add(cube);
+
+      let hitTestSource = null;
+      let hitTestSourceRequested = false;
+
+      renderer.setAnimationLoop((timestamp, frame) => {
+        if (frame) {
+          const referenceSpace = renderer.xr.getReferenceSpace();
+          const session = renderer.xr.getSession();
+
+          if (!hitTestSourceRequested) {
+            session.requestReferenceSpace("viewer").then((refSpace) => {
+              session.requestHitTestSource({ space: refSpace }).then((source) => {
+                hitTestSource = source;
+              });
+            });
+
+            session.addEventListener("end", () => {
+              hitTestSourceRequested = false;
+              hitTestSource = null;
+            });
+
+            hitTestSourceRequested = true;
+          }
+
+          if (hitTestSource) {
+            const hitTestResults = frame.getHitTestResults(hitTestSource);
+            if (hitTestResults.length > 0) {
+              const hit = hitTestResults[0];
+              const pose = hit.getPose(referenceSpace);
+              cube.visible = true;
+            //   cube.position.set(
+            //     pose.transform.position.x,
+            //     pose.transform.position.y,
+            //     pose.transform.position.z
+            //   );
+            cube.position.set(0, 0, -1).applyMatrix4(camera.matrixWorld);
+            }
+          }
+        }
+
+        renderer.render(scene, camera);
+      });
+    </script>
+  </body>
+</html> -->
+
+<!-- astronoaut model working -->
+
+<!-- 
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AR Test iOS</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <style>
+      body { margin: 0; }
+      model-viewer { width: 100%; height: 100vh; }
+    </style>
+  </head>
+  <body>
+    <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb"
+                  ios-src="https://modelviewer.dev/shared-assets/models/Astronaut.usdz"
+                  ar
+                  ar-modes="scene-viewer quick-look webxr"
+                  camera-controls
+                  auto-rotate
+                  style="background: #000;">
+    </model-viewer>
+  </body>
+</html> -->
